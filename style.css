@@ -1,0 +1,103 @@
+:root {
+  --bs-primary: #0d47a1;
+  --bs-primary-rgb: 13, 71, 161;
+  --bs-primary-bg-subtle: #e3f0fd;
+  --bs-body-bg: #f4f8fc;
+  --bs-body-color: #0f2342;
+  --bs-font-sans-serif: "Cairo", "Tajawal", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.btn-primary {
+  --bs-btn-bg: #0d47a1;
+  --bs-btn-border-color: #0d47a1;
+  --bs-btn-hover-bg: #08306b;
+  --bs-btn-hover-border-color: #08306b;
+  --bs-btn-active-bg: #0d47a1;
+  --bs-btn-active-border-color: #0d47a1;
+  --bs-btn-disabled-bg: #90b4e8;
+  --bs-btn-disabled-border-color: #90b4e8;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0d47a1;
+  --bs-btn-border-color: #0d47a1;
+  --bs-btn-hover-bg: #0d47a1;
+  --bs-btn-hover-border-color: #0d47a1;
+}
+
+.text-primary { color: #0d47a1 !important; }
+.bg-primary { background-color: #0d47a1 !important; }
+
+.nav-logo { width: 40px; height: 40px; }
+.nav-title { font-size: 0.96rem; }
+.nav-subtitle { font-size: 0.72rem; }
+
+@media (min-width: 576px) {
+  .nav-logo { width: 44px; height: 44px; }
+  .nav-title { font-size: 1.05rem; }
+  .nav-subtitle { font-size: 0.78rem; }
+}
+
+.screen {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.welcome-desc {
+  max-width: 540px;
+  font-size: 1rem;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .welcome-desc { font-size: 1.12rem; }
+}
+
+.service-card {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: #0d47a1 !important;
+  box-shadow: 0 0.6rem 1.2rem rgba(13, 71, 161, 0.12) !important;
+}
+
+.service-card.selected {
+  border-color: #0d47a1 !important;
+  background-color: #f0f7ff !important;
+}
+
+.service-icon { width: 52px; height: 52px; }
+
+.id-input {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  direction: ltr;
+}
+
+.success-icon { width: 84px; height: 84px; }
