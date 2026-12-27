@@ -1,8 +1,8 @@
 const services = [
-  { id: "enrollment", icon: "bi-file-earmark-check-fill", free: true,
+  { id: "enrollment", icon: "bi-file-earmark-check", free: true,
     ar: ["شهادة قيد", "إثبات التحاق رسمي للفصل الحالي", "فوري", "مجانية"],
     en: ["Enrollment Certificate", "Official proof of current enrollment", "Instant", "Free"] },
-  { id: "transcript", icon: "bi-journal-bookmark-fill", free: false,
+  { id: "transcript", icon: "bi-journal-bookmark", free: false,
     ar: ["كشف علامات", "سجل أكاديمي رسمي ومصدّق", "15 – 30 دقيقة", "3.00 د.أ"],
     en: ["Official Transcript", "Certified academic record and GPA", "15 – 30 mins", "3.00 JOD"] },
   { id: "clearance", icon: "bi-shield-check", free: false,
@@ -11,7 +11,7 @@ const services = [
   { id: "fees", icon: "bi-wallet2", free: true,
     ar: ["الرسوم والمنح", "عرض الرصيد المالي وحالة المنح", "فوري", "مجانية"],
     en: ["Fees & Scholarships", "Current balance and scholarship status", "Instant", "Free"] },
-  { id: "advising", icon: "bi-calendar2-check-fill", free: true,
+  { id: "advising", icon: "bi-calendar2-check", free: true,
     ar: ["الإرشاد الأكاديمي", "حجز موعد مع مرشدك الأكاديمي", "تأكيد فوري", "مجانية"],
     en: ["Academic Advising", "Book a session with your advisor", "Instant", "Free"] }
 ];
