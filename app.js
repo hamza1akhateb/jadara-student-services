@@ -74,7 +74,7 @@ function drawChrome() {
   document.documentElement.lang = st.lang;
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = t.title;
-  $("bs").href = `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap${ar ? ".rtl" : ""}.min.css`;
+  $("bs").href = `vendor/bootstrap/bootstrap${ar ? ".rtl" : ""}.min.css`;
 
   $("nav").innerHTML = `<nav class="navbar bg-white border-bottom shadow-sm sticky-top py-2"><div class="container justify-content-between gap-2" style="max-width:1060px">
     <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="index.html">
