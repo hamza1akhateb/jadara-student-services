@@ -136,16 +136,21 @@ function init() {
   if (page === "services") {
     $("grid").innerHTML = services.map((x) => {
       const i = x[st.lang];
+      const feeCls = x.free ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning-emphasis";
       return `<div class="col"><a href="verify.html" onclick="st.sid='${x.id}';save()" class="card h-100 rounded-4 border shadow-sm text-decoration-none service-card ${x.id === st.sid ? "selected" : ""}">
-        <span class="ribbon text-bg-${x.free ? "success" : "warning"}">${i[3]}</span>
-        <div class="card-body d-flex align-items-center gap-3 py-3 pe-3 ps-3">
+        <div class="card-body d-flex align-items-center gap-3 p-3">
           <span class="bg-primary-subtle text-primary rounded-3 d-inline-flex align-items-center justify-content-center service-icon"><i class="bi ${x.icon} fs-5"></i></span>
           <div class="flex-grow-1 min-w-0">
-            <div class="fw-bold text-primary mb-1" style="font-size:1rem">${i[0]}</div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <span class="fw-bold text-primary text-truncate">${i[0]}</span>
+              <span class="badge rounded-pill fw-semibold flex-shrink-0 ${feeCls}" style="font-size:.72rem">${i[3]}</span>
+            </div>
             <div class="text-body-secondary small text-truncate mb-1">${i[1]}</div>
-            <div class="text-body-secondary" style="font-size:.76rem"><i class="bi bi-clock me-1"></i>${i[2]}</div>
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <span class="text-body-secondary" style="font-size:.75rem"><i class="bi bi-clock me-1"></i>${i[2]}</span>
+              <span class="card-arrow"><i class="bi bi-chevron-${st.lang === "ar" ? "left" : "right"}"></i></span>
+            </div>
           </div>
-          <span class="card-arrow"><i class="bi bi-chevron-${st.lang === "ar" ? "left" : "right"}"></i></span>
         </div></a></div>`;
     }).join("");
   }
@@ -167,7 +172,7 @@ function init() {
     $("sum-del").textContent = st.del === "print" ? t.printOpt : t.emailOpt;
     $("sum-time").textContent = info[2];
     $("sum-fee").textContent = info[3];
-    $("sum-fee").className = `badge rounded-pill px-3 py-1 text-bg-${s.free ? "success" : "warning"}`;
+    $("sum-fee").className = `badge rounded-pill px-3 py-1 fw-semibold ${s.free ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning-emphasis"}`;
   }
   if (page === "success") {
     if (!st.ref) { st.ref = `#JU-2026-${Math.floor(1000 + Math.random() * 9000)}`; save(); }

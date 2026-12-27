@@ -30,8 +30,7 @@ body.has-bar { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
 .balanced { text-wrap: balance; line-height: 1.65; }
 
 .service-card {
-  position: relative; overflow: hidden; cursor: pointer;
-  border-color: #e1ebf5 !important; transition: 0.16s ease;
+  cursor: pointer; border-color: #e1ebf5 !important; transition: 0.16s ease;
 }
 .service-card:hover {
   transform: translateY(-2px); border-color: #0d47a1 !important;
@@ -42,18 +41,11 @@ body.has-bar { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
   box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1) !important;
 }
 
-.ribbon {
-  position: absolute; top: 15px; left: -31px; width: 112px;
-  text-align: center; font-size: 0.62rem; font-weight: 700;
-  padding: 3px 0; transform: rotate(-45deg);
-  box-shadow: 0 2px 6px rgba(13, 71, 161, 0.12);
-}
-
 .card-arrow {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: #f0f5fb; color: #0d47a1;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #eef4fb; color: #0d47a1;
   display: inline-flex; align-items: center; justify-content: center;
-  align-self: flex-end; flex-shrink: 0; font-size: 0.9rem;
+  flex-shrink: 0; font-size: 0.82rem;
 }
 
 .app-bar {
