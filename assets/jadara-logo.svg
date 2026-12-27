@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="جامعة جدارا - Jadara University">
+  <defs>
+    <radialGradient id="pearlFull" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="68%" stop-color="#FBE8DA" />
+      <stop offset="100%" stop-color="#EBC2A8" />
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(30,8)">
+    <path d="M180 12 L24 148 Q180 86 336 148 Z" fill="#003B73" />
+
+    <g fill="#FFFFFF" stroke="#003B73" stroke-width="2" stroke-linejoin="round">
+      <path d="M150 42 H174 L171 53 H153 Z" />
+      <rect x="155" y="53" width="14" height="17" />
+      <rect x="155" y="70" width="14" height="18" />
+      <rect x="155" y="88" width="14" height="20" />
+      <rect x="155" y="108" width="14" height="14" />
+
+      <rect x="174" y="88" width="12" height="34" />
+
+      <path d="M186 46 H210 L207 57 H189 Z" />
+      <rect x="191" y="57" width="14" height="16" />
+      <rect x="191" y="73" width="14" height="17" />
+      <rect x="191" y="90" width="14" height="18" />
+      <rect x="191" y="108" width="14" height="14" />
+    </g>
+
+    <path d="M56 148 L180 264 L204 242 Q122 224 128 186 Q135 142 250 130 Q152 108 56 148 Z" fill="#009B4D" stroke="#003B73" stroke-width="2.2" stroke-linejoin="round" />
+
+    <path d="M196 244 L302 146 Q216 140 164 166 Q128 184 148 212 Q162 232 196 244 Z" fill="#46A6B4" stroke="#003B73" stroke-width="2.2" stroke-linejoin="round" />
+
+    <circle cx="212" cy="234" r="18" fill="url(#pearlFull)" stroke="#003B73" stroke-width="2" />
+  </g>
+
+  <text x="210" y="324" text-anchor="middle" direction="rtl"
+        font-family="Cairo, Tajawal, 'Segoe UI', Arial, sans-serif"
+        font-size="40" font-weight="700" fill="#003B73">جـامـعـة جـدارا</text>
+
+  <text x="210" y="370" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="38" font-weight="700" fill="#C11F2D">Jadara University</text>
+</svg>

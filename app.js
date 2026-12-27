@@ -78,7 +78,7 @@ function drawChrome() {
 
   $("nav").innerHTML = `<nav class="navbar bg-white border-bottom shadow-sm sticky-top py-2"><div class="container justify-content-between gap-2" style="max-width:1060px">
     <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="index.html">
-      <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center logo"><i class="bi bi-mortarboard-fill fs-5"></i></span>
+      <img src="assets/jadara-mark.svg" alt="${t.brand}" class="logo" style="object-fit:contain" />
       <div class="lh-sm"><div class="fw-bold text-primary small">${t.brand}</div><div class="text-body-secondary" style="font-size:.72rem">${t.sub}</div></div>
     </a>
     <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold" onclick="toggleLang()"><i class="bi bi-globe2 me-1"></i>${ar ? "EN" : "AR"}</button>
