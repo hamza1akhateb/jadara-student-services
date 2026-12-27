@@ -29,9 +29,16 @@ body.has-bar { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
 .id-input { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; direction: ltr; }
 .balanced { text-wrap: balance; line-height: 1.65; }
 
-.service-card { cursor: pointer; transition: 0.15s ease; }
+.service-card { position: relative; overflow: hidden; cursor: pointer; transition: 0.15s ease; }
 .service-card:hover { transform: translateY(-3px); border-color: #0d47a1 !important; }
 .service-card.selected { border-color: #0d47a1 !important; background: #f0f7ff !important; }
+
+.ribbon {
+  position: absolute; top: 14px; left: -28px; width: 104px;
+  text-align: center; font-size: 0.66rem; font-weight: 700;
+  padding: 2px 0; transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
 
 .app-bar {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030;
