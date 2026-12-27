@@ -1,19 +1,19 @@
 const services = [
   { id: "enrollment", icon: "bi-file-earmark-check-fill", free: true,
-    ar: ["إصدار شهادة قيد", "شهادة رسمية تثبت التحاقك بالجامعة للفصل الحالي.", "فوري", "مجانية"],
-    en: ["Enrollment Certificate", "Official letter confirming your current enrollment.", "Instant", "Free"] },
+    ar: ["شهادة قيد", "إثبات التحاق رسمي للفصل الحالي", "فوري", "مجانية"],
+    en: ["Enrollment Certificate", "Official proof of current enrollment", "Instant", "Free"] },
   { id: "transcript", icon: "bi-journal-bookmark-fill", free: false,
-    ar: ["كشف علامات رسمي", "نسخة رسمية مصدقة من سجلك الأكاديمي.", "15 – 30 دقيقة", "3.00 د.أ"],
-    en: ["Official Transcript", "Certified copy of your academic record and GPA.", "15 – 30 mins", "3.00 JOD"] },
+    ar: ["كشف علامات", "سجل أكاديمي رسمي ومصدّق", "15 – 30 دقيقة", "3.00 د.أ"],
+    en: ["Official Transcript", "Certified academic record and GPA", "15 – 30 mins", "3.00 JOD"] },
   { id: "clearance", icon: "bi-shield-check", free: false,
-    ar: ["طلب براءة ذمة / تأجيل", "تقديم طلب براءة ذمة أو تأجيل الفصل الدراسي.", "1 – 2 يوم عمل", "حسب الإجراء"],
-    en: ["Clearance / Deferral", "Submit a clearance or semester deferral request.", "1 – 2 days", "Varies"] },
+    ar: ["براءة ذمة / تأجيل", "طلب براءة ذمة أو تأجيل فصل", "1 – 2 يوم عمل", "حسب الإجراء"],
+    en: ["Clearance / Deferral", "Clearance or semester deferral form", "1 – 2 days", "Varies"] },
   { id: "fees", icon: "bi-wallet2", free: true,
-    ar: ["الاستعلام عن الرسوم والمنح", "عرض الرصيد المالي وحالة المنح أو الإعفاءات.", "فوري", "مجانية"],
-    en: ["Fees & Scholarships", "View balance, payments, and scholarship status.", "Instant", "Free"] },
+    ar: ["الرسوم والمنح", "عرض الرصيد المالي وحالة المنح", "فوري", "مجانية"],
+    en: ["Fees & Scholarships", "Current balance and scholarship status", "Instant", "Free"] },
   { id: "advising", icon: "bi-calendar2-check-fill", free: true,
-    ar: ["حجز موعد مع الإرشاد الأكاديمي", "احجز موعداً سريعاً مع مرشدك الأكاديمي.", "تأكيد فوري", "مجانية"],
-    en: ["Academic Advising", "Book a session with your academic advisor.", "Instant", "Free"] }
+    ar: ["الإرشاد الأكاديمي", "حجز موعد مع مرشدك الأكاديمي", "تأكيد فوري", "مجانية"],
+    en: ["Academic Advising", "Book a session with your advisor", "Instant", "Free"] }
 ];
 
 const dict = {
@@ -140,8 +140,9 @@ function init() {
         <div class="card-body d-flex align-items-center gap-3 p-3">
           <span class="bg-primary-subtle text-primary rounded-3 d-inline-flex align-items-center justify-content-center service-icon"><i class="bi ${x.icon} fs-5"></i></span>
           <div class="flex-grow-1 min-w-0">
-            <div class="fw-bold text-primary mb-1">${i[0]}</div>
-            <div class="d-flex flex-wrap align-items-center gap-2 small">
+            <div class="fw-bold text-primary">${i[0]}</div>
+            <div class="text-body-secondary small text-truncate mb-1">${i[1]}</div>
+            <div class="d-flex flex-wrap align-items-center gap-2" style="font-size:.78rem">
               <span class="badge rounded-pill text-bg-${x.free ? "success" : "warning"}">${i[3]}</span>
               <span class="text-body-secondary"><i class="bi bi-clock me-1"></i>${i[2]}</span>
             </div>
