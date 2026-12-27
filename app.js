@@ -136,17 +136,17 @@ function init() {
   if (page === "services") {
     $("grid").innerHTML = services.map((x) => {
       const i = x[st.lang];
-      return `<div class="col-12 col-md-6 col-lg-4"><a href="verify.html" onclick="st.sid='${x.id}';save()" class="card h-100 rounded-4 border shadow-sm text-decoration-none service-card ${x.id === st.sid ? "selected" : ""}">
-        <div class="card-body d-flex flex-column p-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="bg-primary-subtle text-primary rounded-3 d-inline-flex align-items-center justify-content-center service-icon"><i class="bi ${x.icon} fs-4"></i></span>
-            <span class="badge rounded-pill text-bg-${x.free ? "success" : "warning"} px-3 py-2">${i[3]}</span>
+      return `<div class="col"><a href="verify.html" onclick="st.sid='${x.id}';save()" class="card h-100 rounded-4 border shadow-sm text-decoration-none service-card ${x.id === st.sid ? "selected" : ""}">
+        <div class="card-body d-flex align-items-center gap-3 p-3">
+          <span class="bg-primary-subtle text-primary rounded-3 d-inline-flex align-items-center justify-content-center service-icon"><i class="bi ${x.icon} fs-5"></i></span>
+          <div class="flex-grow-1 min-w-0">
+            <div class="fw-bold text-primary mb-1">${i[0]}</div>
+            <div class="d-flex flex-wrap align-items-center gap-2 small">
+              <span class="badge rounded-pill text-bg-${x.free ? "success" : "warning"}">${i[3]}</span>
+              <span class="text-body-secondary"><i class="bi bi-clock me-1"></i>${i[2]}</span>
+            </div>
           </div>
-          <h2 class="h5 fw-bold text-primary mb-2">${i[0]}</h2>
-          <p class="text-body-secondary small flex-grow-1 mb-3">${i[1]}</p>
-          <div class="d-flex justify-content-between align-items-center pt-2 border-top small fw-semibold text-body-secondary">
-            <span><i class="bi bi-clock me-1"></i>${i[2]}</span><i class="bi bi-chevron-${st.lang === "ar" ? "left" : "right"} fs-5 text-primary"></i>
-          </div>
+          <i class="bi bi-chevron-${st.lang === "ar" ? "left" : "right"} fs-5 text-primary flex-shrink-0"></i>
         </div></a></div>`;
     }).join("");
   }
