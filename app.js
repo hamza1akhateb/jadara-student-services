@@ -37,6 +37,7 @@ const text = {
     brandTitle: "جامعة جدارا",
     brandSub: "منصة خدمات الطلاب الذكية",
     home: "الرئيسية",
+    servicesNav: "الخدمات",
     back: "رجوع",
     s1: "اختيار الخدمة",
     s2: "التحقق",
@@ -91,6 +92,7 @@ const text = {
     brandTitle: "Jadara University",
     brandSub: "Smart Student Services",
     home: "Home",
+    servicesNav: "Services",
     back: "Back",
     s1: "Select Service",
     s2: "Verify",
@@ -142,58 +144,129 @@ const text = {
   }
 };
 
-let lang = "ar";
-let current = 1;
-let serviceId = "enrollment";
-let studentName = "";
-let studentId = "";
-let delivery = "print";
-let refNum = "";
+const defaultState = {
+  lang: "ar",
+  serviceId: "enrollment",
+  studentName: "",
+  studentId: "",
+  delivery: "print",
+  refNum: ""
+};
 
-const nameInput = document.getElementById("name-input");
-const idInput = document.getElementById("id-input");
+function loadState() {
+  try {
+    const raw = sessionStorage.getItem("jadara_portal");
+    return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+  } catch {
+    return { ...defaultState };
+  }
+}
 
-nameInput.addEventListener("input", () => {
-  studentName = nameInput.value.trim();
-  validate();
-});
+function saveState() {
+  try {
+    sessionStorage.setItem("jadara_portal", JSON.stringify(state));
+  } catch {}
+}
 
-idInput.addEventListener("input", () => {
-  studentId = idInput.value.replace(/\D/g, "").slice(0, 9);
-  idInput.value = studentId;
-  validate();
-});
+let state = loadState();
+const page = document.body.dataset.page || "home";
 
 function getSvc() {
-  return services.find((s) => s.id === serviceId) || services[0];
+  return services.find((s) => s.id === state.serviceId) || services[0];
 }
 
 function updateClock() {
-  const locale = lang === "ar" ? "ar-JO" : "en-US";
-  document.getElementById("clock").textContent = new Date().toLocaleTimeString(locale, {
-    hour: "2-digit",
-    minute: "2-digit"
-  });
+  const el = document.getElementById("clock");
+  if (!el) return;
+  const locale = state.lang === "ar" ? "ar-JO" : "en-US";
+  el.textContent = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
 function toast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
   document.getElementById("toast-msg").textContent = msg;
-  bootstrap.Toast.getOrCreateInstance(document.getElementById("toast"), { delay: 2400 }).show();
+  bootstrap.Toast.getOrCreateInstance(el, { delay: 2400 }).show();
+}
+
+function goBack(fallback) {
+  if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+    history.back();
+  } else {
+    location.href = fallback || "index.html";
+  }
+}
+
+function applyDirectionAndText() {
+  const t = text[state.lang];
+  const isAr = state.lang === "ar";
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  document.title = t.pageTitle;
+
+  const bs = document.getElementById("bootstrap-css");
+  const targetHref = isAr
+    ? "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css";
+  if (bs && bs.href !== targetHref) bs.href = targetHref;
+
+  const langLabel = document.getElementById("lang-label");
+  if (langLabel) langLabel.textContent = isAr ? "EN" : "AR";
+
+  const welcomeTitle = document.getElementById("welcome-title");
+  if (welcomeTitle) {
+    welcomeTitle.innerHTML = isAr
+      ? 'أهلاً بك في<br class="d-sm-none" /> خدمات الطلاب الذكية'
+      : "Welcome to Smart Student Services";
+  }
+
+  document.querySelectorAll("[data-t]").forEach((el) => {
+    const k = el.getAttribute("data-t");
+    if (t[k]) el.textContent = t[k];
+  });
+
+  document.querySelectorAll(".dir-next").forEach((icon) => {
+    icon.classList.remove("bi-arrow-left", "bi-arrow-right", "bi-arrow-left-circle-fill", "bi-arrow-right-circle-fill");
+    const isHero = icon.dataset.hero === "1";
+    icon.classList.add(isHero
+      ? (isAr ? "bi-arrow-left-circle-fill" : "bi-arrow-right-circle-fill")
+      : (isAr ? "bi-arrow-left" : "bi-arrow-right"));
+  });
+
+  document.querySelectorAll(".dir-back").forEach((icon) => {
+    icon.classList.remove("bi-arrow-left", "bi-arrow-right");
+    icon.classList.add(isAr ? "bi-arrow-right" : "bi-arrow-left");
+  });
+
+  const stepMap = { services: 1, verify: 2, review: 3, success: 4 };
+  const step = stepMap[page];
+  if (step) {
+    const stepTitle = document.getElementById("step-title");
+    if (stepTitle) stepTitle.textContent = t.stepOf(step);
+  }
+}
+
+function toggleLang() {
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  saveState();
+  applyDirectionAndText();
+  updateClock();
+  initPage();
 }
 
 function renderServices() {
   const grid = document.getElementById("services-grid");
-  const arrow = lang === "ar" ? "bi-chevron-left" : "bi-chevron-right";
+  if (!grid) return;
+  const arrow = state.lang === "ar" ? "bi-chevron-left" : "bi-chevron-right";
 
-  grid.innerHTML = services.map((s, i) => {
-    const info = s[lang];
-    const col = i === 4 ? "col-12 col-md-6 col-lg-4 mx-lg-auto" : "col-12 col-md-6 col-lg-4";
-    const selected = s.id === serviceId ? "selected" : "";
+  grid.innerHTML = services.map((s) => {
+    const info = s[state.lang];
+    const selected = s.id === state.serviceId ? "selected" : "";
     const badge = info.free ? "text-bg-success" : "text-bg-warning";
 
     return `
-      <div class="${col}">
-        <div class="card h-100 rounded-4 border shadow-sm service-card ${selected}" role="button" tabindex="0" onclick="pickService('${s.id}')">
+      <div class="col-12 col-md-6 col-lg-4">
+        <a href="verify.html" class="card h-100 rounded-4 border shadow-sm text-decoration-none service-card ${selected}" onclick="pickService('${s.id}')">
           <div class="card-body d-flex flex-column p-4">
             <div class="d-flex align-items-center justify-content-between mb-3">
               <span class="bg-primary-subtle text-primary rounded-3 d-inline-flex align-items-center justify-content-center service-icon">
@@ -208,81 +281,40 @@ function renderServices() {
               <i class="bi ${arrow} fs-5 text-primary"></i>
             </div>
           </div>
-        </div>
+        </a>
       </div>`;
   }).join("");
 }
 
 function pickService(id) {
-  serviceId = id;
-  renderServices();
-  goTo(3);
+  state.serviceId = id;
+  saveState();
 }
 
-function goTo(n) {
-  current = n;
-  document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
-  document.getElementById(`screen-${n}`).classList.add("active");
-
-  const homeBtn = document.getElementById("home-btn");
-  const stepper = document.getElementById("stepper");
-
-  if (n === 1) {
-    homeBtn.style.display = "none";
-    stepper.style.display = "none";
-  } else {
-    const step = n - 1;
-    const pct = step * 25;
-    homeBtn.style.display = "inline-flex";
-    stepper.style.display = "block";
-    document.getElementById("step-title").textContent = text[lang].stepOf(step);
-    document.getElementById("step-pct").textContent = `${pct}%`;
-    document.getElementById("step-bar").style.width = `${pct}%`;
-
-    document.querySelectorAll(".step-item").forEach((el) => {
-      const s = Number(el.dataset.step);
-      const badge = el.querySelector(".badge");
-      el.className = "nav-link py-2 step-item";
-      badge.className = "badge rounded-pill me-1";
-
-      if (s < step || step === 4) {
-        el.classList.add("bg-success-subtle", "text-success");
-        badge.classList.add("bg-success", "text-white");
-      } else if (s === step) {
-        el.classList.add("active");
-        badge.classList.add("bg-white", "text-primary");
-      } else {
-        el.classList.add("text-body-secondary", "bg-body-tertiary");
-        badge.classList.add("bg-secondary-subtle", "text-body-secondary");
-      }
-    });
-  }
-
-  if (n === 3) {
-    const svc = getSvc();
-    document.getElementById("ctx-name").textContent = svc[lang].title;
-    document.getElementById("ctx-icon").innerHTML = `<i class="bi ${svc.icon}"></i>`;
-    validate();
-  }
-
-  if (n === 4) fillReview();
-  if (n === 5) fillDone();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function setDelivery(val) {
+  state.delivery = val;
+  saveState();
+  document.querySelectorAll("#delivery-box button").forEach((btn) => {
+    const active = btn.dataset.val === val;
+    btn.classList.toggle("btn-primary", active);
+    btn.classList.toggle("btn-outline-primary", !active);
+  });
 }
 
-function validate() {
-  const t = text[lang];
+function validateVerify() {
+  const t = text[state.lang];
   const msg = document.getElementById("id-msg");
   const btn = document.getElementById("next-btn");
+  if (!msg || !btn) return;
 
-  if (studentId.length === 0) {
+  if (state.studentId.length === 0) {
     msg.textContent = "";
     btn.disabled = true;
-  } else if (studentId.length < 9) {
-    msg.textContent = t.needDigits(9 - studentId.length);
+  } else if (state.studentId.length < 9) {
+    msg.textContent = t.needDigits(9 - state.studentId.length);
     msg.className = "small fw-semibold text-center mb-4 text-warning";
     btn.disabled = true;
-  } else if (!studentName) {
+  } else if (!state.studentName) {
     msg.textContent = t.needName;
     msg.className = "small fw-semibold text-center mb-4 text-warning";
     btn.disabled = true;
@@ -293,22 +325,47 @@ function validate() {
   }
 }
 
-function setDelivery(val) {
-  delivery = val;
-  document.querySelectorAll("#delivery-box button").forEach((btn) => {
-    const active = btn.dataset.val === val;
-    btn.classList.toggle("btn-primary", active);
-    btn.classList.toggle("btn-outline-primary", !active);
-  });
+function initVerify() {
+  const svc = getSvc();
+  document.getElementById("ctx-name").textContent = svc[state.lang].title;
+  document.getElementById("ctx-icon").innerHTML = `<i class="bi ${svc.icon}"></i>`;
+
+  const nameInput = document.getElementById("name-input");
+  const idInput = document.getElementById("id-input");
+
+  if (!nameInput.dataset.bound) {
+    nameInput.dataset.bound = "1";
+    nameInput.addEventListener("input", () => {
+      state.studentName = nameInput.value.trim();
+      saveState();
+      validateVerify();
+    });
+    idInput.addEventListener("input", () => {
+      state.studentId = idInput.value.replace(/\D/g, "").slice(0, 9);
+      idInput.value = state.studentId;
+      saveState();
+      validateVerify();
+    });
+  }
+
+  nameInput.value = state.studentName;
+  idInput.value = state.studentId;
+  setDelivery(state.delivery);
+  validateVerify();
 }
 
-function fillReview() {
-  const svc = getSvc()[lang];
-  const t = text[lang];
+function goReview() {
+  if (state.studentId.length !== 9 || !state.studentName) return;
+  location.href = "review.html";
+}
+
+function initReview() {
+  const svc = getSvc()[state.lang];
+  const t = text[state.lang];
   document.getElementById("sum-svc").textContent = svc.title;
-  document.getElementById("sum-name").textContent = studentName;
-  document.getElementById("sum-id").textContent = studentId;
-  document.getElementById("sum-delivery").textContent = delivery === "print" ? t.optPrint : t.optEmail;
+  document.getElementById("sum-name").textContent = state.studentName || "—";
+  document.getElementById("sum-id").textContent = state.studentId || "—";
+  document.getElementById("sum-delivery").textContent = state.delivery === "print" ? t.optPrint : t.optEmail;
   document.getElementById("sum-time").textContent = svc.time;
 
   const fee = document.getElementById("sum-fee");
@@ -317,82 +374,48 @@ function fillReview() {
 }
 
 function submitOrder() {
-  refNum = `#JU-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-  goTo(5);
+  state.refNum = `#JU-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+  saveState();
+  location.href = "success.html";
 }
 
-function fillDone() {
-  const t = text[lang];
-  const del = delivery === "print" ? t.optPrint : t.optEmail;
-  document.getElementById("done-sub").textContent = t.doneSub(getSvc()[lang].title, del);
-  document.getElementById("ref-num").textContent = refNum || "#JU-2026-4821";
+function initSuccess() {
+  if (!state.refNum) {
+    state.refNum = `#JU-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    saveState();
+  }
+  const t = text[state.lang];
+  const del = state.delivery === "print" ? t.optPrint : t.optEmail;
+  document.getElementById("done-sub").textContent = t.doneSub(getSvc()[state.lang].title, del);
+  document.getElementById("ref-num").textContent = state.refNum;
 }
 
 function copyRef() {
-  if (navigator.clipboard) navigator.clipboard.writeText(refNum).catch(() => {});
-  toast(text[lang].copied);
+  if (navigator.clipboard) navigator.clipboard.writeText(state.refNum).catch(() => {});
+  toast(text[state.lang].copied);
 }
 
 function notify(type) {
-  toast(type === "print" ? text[lang].printed : text[lang].emailed);
+  toast(type === "print" ? text[state.lang].printed : text[state.lang].emailed);
 }
 
 function resetHome() {
-  studentName = "";
-  studentId = "";
-  nameInput.value = "";
-  idInput.value = "";
-  setDelivery("print");
-  goTo(1);
+  state.studentName = "";
+  state.studentId = "";
+  state.delivery = "print";
+  state.refNum = "";
+  saveState();
+  location.href = "index.html";
 }
 
-function toggleLang() {
-  lang = lang === "ar" ? "en" : "ar";
-  const isAr = lang === "ar";
-  document.documentElement.lang = lang;
-  document.documentElement.dir = isAr ? "rtl" : "ltr";
-  document.getElementById("bootstrap-css").href = isAr
-    ? "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
-    : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css";
-
-  applyText();
-  renderServices();
-  updateClock();
-  if (current === 3) goTo(3);
-  if (current === 4) fillReview();
-  if (current === 5) fillDone();
-  if (current > 1) document.getElementById("step-title").textContent = text[lang].stepOf(current - 1);
+function initPage() {
+  if (page === "services") renderServices();
+  if (page === "verify") initVerify();
+  if (page === "review") initReview();
+  if (page === "success") initSuccess();
 }
 
-function applyText() {
-  const t = text[lang];
-  document.title = t.pageTitle;
-  document.getElementById("lang-label").textContent = lang === "ar" ? "EN" : "AR";
-
-  document.getElementById("welcome-title").innerHTML = lang === "ar"
-    ? 'أهلاً بك في<br class="d-sm-none" /> خدمات الطلاب الذكية'
-    : "Welcome to Smart Student Services";
-
-  document.querySelectorAll("[data-t]").forEach((el) => {
-    const k = el.getAttribute("data-t");
-    if (t[k]) el.textContent = t[k];
-  });
-
-  document.querySelectorAll(".dir-next").forEach((icon) => {
-    icon.classList.remove("bi-arrow-left", "bi-arrow-right", "bi-arrow-left-circle-fill", "bi-arrow-right-circle-fill");
-    const hero = icon.closest("#screen-1");
-    icon.classList.add(hero
-      ? (lang === "ar" ? "bi-arrow-left-circle-fill" : "bi-arrow-right-circle-fill")
-      : (lang === "ar" ? "bi-arrow-left" : "bi-arrow-right"));
-  });
-
-  document.querySelectorAll(".dir-back").forEach((icon) => {
-    icon.classList.remove("bi-arrow-left", "bi-arrow-right");
-    icon.classList.add(lang === "ar" ? "bi-arrow-right" : "bi-arrow-left");
-  });
-}
-
-renderServices();
-applyText();
+applyDirectionAndText();
 updateClock();
+initPage();
 setInterval(updateClock, 30000);

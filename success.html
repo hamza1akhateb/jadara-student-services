@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تم استلام الطلب | جامعة جدارا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="has-app-bar" data-page="success">
+
+  <nav class="navbar bg-white border-bottom shadow-sm sticky-top py-2">
+    <div class="container d-flex align-items-center justify-content-between gap-2" style="max-width: 1060px;">
+      <a class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none" href="index.html">
+        <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm flex-shrink-0 nav-logo">
+          <i class="bi bi-mortarboard-fill fs-5"></i>
+        </span>
+        <div class="lh-sm">
+          <div class="fw-bold text-primary nav-title" data-t="brandTitle">جامعة جدارا</div>
+          <div class="text-body-secondary nav-subtitle" data-t="brandSub">منصة خدمات الطلاب الذكية</div>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <span class="text-body-secondary small fw-semibold d-none d-md-inline-flex align-items-center gap-1 px-2">
+          <i class="bi bi-clock"></i>
+          <span id="clock">--:--</span>
+        </span>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-bold" onclick="toggleLang()">
+          <i class="bi bi-globe2"></i>
+          <span class="ms-1" id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1 py-4 page-enter" style="max-width: 1060px;">
+    <div class="card border-0 shadow-sm rounded-4 mb-3">
+      <div class="card-body py-3 px-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="fw-bold text-primary" id="step-title">الخطوة 4 من 4</span>
+          <span class="badge rounded-pill text-bg-success">100%</span>
+        </div>
+        <div class="progress mb-3" style="height: 8px;">
+          <div class="progress-bar bg-success" style="width: 100%;"></div>
+        </div>
+        <ul class="nav nav-pills nav-fill gap-2 small fw-semibold">
+          <li class="nav-item"><span class="nav-link py-2 bg-success-subtle text-success"><span class="badge rounded-pill bg-success text-white me-1">1</span><span class="d-none d-md-inline" data-t="s1">اختيار الخدمة</span></span></li>
+          <li class="nav-item"><span class="nav-link py-2 bg-success-subtle text-success"><span class="badge rounded-pill bg-success text-white me-1">2</span><span class="d-none d-md-inline" data-t="s2">التحقق</span></span></li>
+          <li class="nav-item"><span class="nav-link py-2 bg-success-subtle text-success"><span class="badge rounded-pill bg-success text-white me-1">3</span><span class="d-none d-md-inline" data-t="s3">المراجعة والتأكيد</span></span></li>
+          <li class="nav-item"><span class="nav-link py-2 bg-success-subtle text-success"><span class="badge rounded-pill bg-success text-white me-1">4</span><span class="d-none d-md-inline" data-t="s4">تم الإرسال</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 text-center">
+      <div class="card-body p-4 p-md-5">
+        <div class="mx-auto" style="max-width: 460px;">
+          <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-3 success-icon">
+            <i class="bi bi-check-lg" style="font-size: 2.8rem;"></i>
+          </div>
+
+          <h1 class="h3 fw-bold text-success mb-2" data-t="doneTitle">تم استلام طلبك بنجاح!</h1>
+          <p class="text-body-secondary small mb-4 mx-auto welcome-desc" id="done-sub">—</p>
+
+          <div class="bg-primary-subtle rounded-4 px-3 py-3 mb-3 d-flex align-items-center justify-content-between gap-2">
+            <div class="text-start lh-sm">
+              <div class="text-body-secondary" style="font-size: 0.78rem;" data-t="refLabel">رقم الطلب</div>
+              <div class="fs-5 fw-bold text-primary"><span id="ref-num" dir="ltr">#JU-2026-4821</span></div>
+            </div>
+            <button type="button" class="btn btn-light border btn-sm rounded-pill px-3 py-2 fw-semibold text-primary flex-shrink-0" onclick="copyRef()">
+              <i class="bi bi-clipboard me-1"></i><span data-t="copy">نسخ</span>
+            </button>
+          </div>
+
+          <div class="d-grid gap-2 mb-4">
+            <button type="button" class="btn btn-outline-primary rounded-3 py-2 fw-semibold" onclick="notify('print')">
+              <i class="bi bi-printer me-1"></i><span data-t="print">طباعة الإيصال</span>
+            </button>
+            <button type="button" class="btn btn-outline-primary rounded-3 py-2 fw-semibold" onclick="notify('email')">
+              <i class="bi bi-envelope-check me-1"></i><span data-t="email">إرسال للبريد الجامعي</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg rounded-3 w-100 py-3 fw-bold shadow-sm" onclick="resetHome()">
+            <i class="bi bi-house-door-fill me-1"></i><span data-t="returnHome">العودة للرئيسية</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="app-bar" aria-label="التنقل">
+    <div class="app-bar-inner">
+      <button type="button" class="app-bar-item" onclick="goBack('review.html')">
+        <i class="bi bi-arrow-right dir-back"></i>
+        <span data-t="back">رجوع</span>
+      </button>
+      <a href="services.html" class="app-bar-item">
+        <i class="bi bi-grid"></i>
+        <span data-t="servicesNav">الخدمات</span>
+      </a>
+      <a href="index.html" class="app-bar-item">
+        <i class="bi bi-house-door"></i>
+        <span data-t="home">الرئيسية</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 mb-5" style="z-index: 1080;">
+    <div id="toast" class="toast align-items-center text-bg-primary border-0 shadow" role="status">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="toast-msg">—</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

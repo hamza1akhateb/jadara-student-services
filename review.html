@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة وتأكيد الطلب | جامعة جدارا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="has-app-bar" data-page="review">
+
+  <nav class="navbar bg-white border-bottom shadow-sm sticky-top py-2">
+    <div class="container d-flex align-items-center justify-content-between gap-2" style="max-width: 1060px;">
+      <a class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none" href="index.html">
+        <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm flex-shrink-0 nav-logo">
+          <i class="bi bi-mortarboard-fill fs-5"></i>
+        </span>
+        <div class="lh-sm">
+          <div class="fw-bold text-primary nav-title" data-t="brandTitle">جامعة جدارا</div>
+          <div class="text-body-secondary nav-subtitle" data-t="brandSub">منصة خدمات الطلاب الذكية</div>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <span class="text-body-secondary small fw-semibold d-none d-md-inline-flex align-items-center gap-1 px-2">
+          <i class="bi bi-clock"></i>
+          <span id="clock">--:--</span>
+        </span>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-bold" onclick="toggleLang()">
+          <i class="bi bi-globe2"></i>
+          <span class="ms-1" id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1 py-4 page-enter" style="max-width: 1060px;">
+    <div class="card border-0 shadow-sm rounded-4 mb-3">
+      <div class="card-body py-3 px-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="fw-bold text-primary" id="step-title">الخطوة 3 من 4</span>
+          <span class="badge rounded-pill text-bg-primary">75%</span>
+        </div>
+        <div class="progress mb-3" style="height: 8px;">
+          <div class="progress-bar bg-primary" style="width: 75%;"></div>
+        </div>
+        <ul class="nav nav-pills nav-fill gap-2 small fw-semibold">
+          <li class="nav-item"><span class="nav-link py-2 bg-success-subtle text-success"><span class="badge rounded-pill bg-success text-white me-1">1</span><span class="d-none d-md-inline" data-t="s1">اختيار الخدمة</span></span></li>
+          <li class="nav-item"><span class="nav-link py-2 bg-success-subtle text-success"><span class="badge rounded-pill bg-success text-white me-1">2</span><span class="d-none d-md-inline" data-t="s2">التحقق</span></span></li>
+          <li class="nav-item"><span class="nav-link py-2 active"><span class="badge rounded-pill bg-white text-primary me-1">3</span><span class="d-none d-md-inline" data-t="s3">المراجعة والتأكيد</span></span></li>
+          <li class="nav-item"><span class="nav-link py-2 bg-body-tertiary text-body-secondary"><span class="badge rounded-pill bg-secondary-subtle text-body-secondary me-1">4</span><span class="d-none d-md-inline" data-t="s4">تم الإرسال</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="mx-auto" style="max-width: 560px;">
+          <div class="text-center mb-4">
+            <h1 class="h4 fw-bold text-primary mb-1" data-t="revTitle">مراجعة وتأكيد الطلب</h1>
+            <p class="text-body-secondary small mb-0" data-t="revSub">راجع بياناتك قبل تأكيد الطلب</p>
+          </div>
+
+          <div class="card border rounded-4 mb-3">
+            <div class="card-header bg-body-tertiary d-flex align-items-center justify-content-between py-2 px-3">
+              <span class="fw-bold text-primary small"><i class="bi bi-file-earmark-text me-1"></i><span data-t="cardOrder">تفاصيل الطلب</span></span>
+              <a href="services.html" class="btn btn-link btn-sm text-decoration-none fw-semibold p-0">
+                <i class="bi bi-pencil me-1"></i><span data-t="edit">تعديل</span>
+              </a>
+            </div>
+            <div class="card-body p-3">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <div class="text-body-secondary small" data-t="sumSvc">الخدمة</div>
+                  <div class="fw-bold text-primary" id="sum-svc">—</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-body-secondary small" data-t="deliveryLabel">طريقة الاستلام</div>
+                  <div class="fw-bold text-primary" id="sum-delivery">—</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-body-secondary small" data-t="sumTime">المدة المتوقعة</div>
+                  <div class="fw-bold text-primary" id="sum-time">—</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="text-body-secondary small mb-1" data-t="sumFee">الرسوم</div>
+                  <span id="sum-fee" class="badge rounded-pill text-bg-success px-3 py-1">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border rounded-4 mb-4">
+            <div class="card-header bg-body-tertiary d-flex align-items-center justify-content-between py-2 px-3">
+              <span class="fw-bold text-primary small"><i class="bi bi-person-badge me-1"></i><span data-t="cardStudent">بيانات الطالب</span></span>
+              <a href="verify.html" class="btn btn-link btn-sm text-decoration-none fw-semibold p-0">
+                <i class="bi bi-pencil me-1"></i><span data-t="edit">تعديل</span>
+              </a>
+            </div>
+            <div class="card-body p-3">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <div class="text-body-secondary small" data-t="sumName">الاسم</div>
+                  <div class="fw-bold text-primary" id="sum-name">—</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="text-body-secondary small" data-t="idLabel">الرقم الجامعي</div>
+                  <div class="fw-bold text-primary"><span id="sum-id" dir="ltr">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg rounded-3 w-100 py-3 fw-bold shadow-sm" onclick="submitOrder()">
+            <i class="bi bi-check2-circle me-1 fs-5"></i><span data-t="confirm">تأكيد الطلب</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="app-bar" aria-label="التنقل">
+    <div class="app-bar-inner">
+      <button type="button" class="app-bar-item" onclick="goBack('verify.html')">
+        <i class="bi bi-arrow-right dir-back"></i>
+        <span data-t="back">رجوع</span>
+      </button>
+      <a href="services.html" class="app-bar-item">
+        <i class="bi bi-grid"></i>
+        <span data-t="servicesNav">الخدمات</span>
+      </a>
+      <a href="index.html" class="app-bar-item">
+        <i class="bi bi-house-door"></i>
+        <span data-t="home">الرئيسية</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
