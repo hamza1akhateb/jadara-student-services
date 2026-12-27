@@ -138,14 +138,14 @@ function init() {
       const i = x[st.lang];
       return `<div class="col"><a href="verify.html" onclick="st.sid='${x.id}';save()" class="card h-100 rounded-4 border shadow-sm text-decoration-none service-card ${x.id === st.sid ? "selected" : ""}">
         <span class="ribbon text-bg-${x.free ? "success" : "warning"}">${i[3]}</span>
-        <div class="card-body d-flex align-items-center gap-3 p-3 ps-4">
+        <div class="card-body d-flex align-items-center gap-3 py-3 pe-3 ps-3">
           <span class="bg-primary-subtle text-primary rounded-3 d-inline-flex align-items-center justify-content-center service-icon"><i class="bi ${x.icon} fs-5"></i></span>
           <div class="flex-grow-1 min-w-0">
-            <div class="fw-bold text-primary">${i[0]}</div>
+            <div class="fw-bold text-primary mb-1" style="font-size:1rem">${i[0]}</div>
             <div class="text-body-secondary small text-truncate mb-1">${i[1]}</div>
-            <div class="text-body-secondary" style="font-size:.78rem"><i class="bi bi-clock me-1"></i>${i[2]}</div>
+            <div class="text-body-secondary" style="font-size:.76rem"><i class="bi bi-clock me-1"></i>${i[2]}</div>
           </div>
-          <i class="bi bi-chevron-${st.lang === "ar" ? "left" : "right"} fs-5 text-primary flex-shrink-0"></i>
+          <span class="card-arrow"><i class="bi bi-chevron-${st.lang === "ar" ? "left" : "right"}"></i></span>
         </div></a></div>`;
     }).join("");
   }
